@@ -1,9 +1,11 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-gray-50 text-gray-900">
       {/* Header */}
-      <header className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <header className="border-b bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <div>
             <h1 className="text-2xl font-bold text-blue-700">
               HotelBook NG
@@ -14,12 +16,19 @@ export default function Home() {
           </div>
 
           <div className="flex gap-3">
-            <button className="px-4 py-2 text-sm font-medium">
+            <Link
+              href="/login"
+              className="px-4 py-2 text-sm font-medium"
+            >
               Login
-            </button>
-            <button className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white">
+            </Link>
+
+            <Link
+              href="/register"
+              className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
+            >
               Register
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -70,7 +79,10 @@ export default function Home() {
               </div>
 
               <div className="flex items-end">
-                <button className="w-full rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800">
+                <button
+                  type="button"
+                  className="w-full rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
+                >
                   Search Hotels
                 </button>
               </div>
@@ -124,6 +136,7 @@ export default function Home() {
                     <h3 className="text-xl font-bold">
                       {hotel.name}
                     </h3>
+
                     <p className="mt-1 text-sm text-gray-500">
                       📍 {hotel.location}
                     </p>
@@ -139,13 +152,17 @@ export default function Home() {
                     <span className="text-xl font-bold">
                       {hotel.price}
                     </span>
+
                     <span className="text-sm text-gray-500">
                       {" "}
                       / night
                     </span>
                   </div>
 
-                  <button className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white">
+                  <button
+                    type="button"
+                    className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
+                  >
                     View Hotel
                   </button>
                 </div>
@@ -165,9 +182,11 @@ export default function Home() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <div className="rounded-xl border p-6 text-center">
               <div className="text-4xl">🏨</div>
+
               <h3 className="mt-4 text-xl font-bold">
                 Quality Hotels
               </h3>
+
               <p className="mt-2 text-gray-600">
                 Discover hotels and rooms that match your needs.
               </p>
@@ -175,9 +194,11 @@ export default function Home() {
 
             <div className="rounded-xl border p-6 text-center">
               <div className="text-4xl">🔒</div>
+
               <h3 className="mt-4 text-xl font-bold">
                 Secure Booking
               </h3>
+
               <p className="mt-2 text-gray-600">
                 Your booking information is handled securely.
               </p>
@@ -185,9 +206,11 @@ export default function Home() {
 
             <div className="rounded-xl border p-6 text-center">
               <div className="text-4xl">🇳🇬</div>
+
               <h3 className="mt-4 text-xl font-bold">
                 Across Nigeria
               </h3>
+
               <p className="mt-2 text-gray-600">
                 Find accommodation in cities across Nigeria.
               </p>
@@ -212,4 +235,4 @@ export default function Home() {
       </footer>
     </main>
   );
-      }
+}
