@@ -8,7 +8,7 @@ export default function RegisterPage() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function handleRegister(event: FormEvent) {
+  async function handleRegister(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     setLoading(true);
@@ -33,17 +33,22 @@ export default function RegisterPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.msg || data.message || "Registration failed");
+        throw new Error(
+          data.msg || data.message || "Registration failed"
+        );
       }
 
       setMessage(
         "Account created successfully. Please check your email if confirmation is required."
       );
+
       setEmail("");
       setPassword("");
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "Registration failed."
+        error instanceof Error
+          ? error.message
+          : "Registration failed."
       );
     } finally {
       setLoading(false);
@@ -61,42 +66,57 @@ export default function RegisterPage() {
           Join HotelBook NG and book hotels across Nigeria.
         </p>
 
-        <form onSubmit={handleRegister} className="mt-8 space-y-5">
+        <form
+          onSubmit={handleRegister}
+          className="mt-8 space-y-5"
+        >
           <div>
-            <label className="text-sm font-semibold text-gray-700">
+            <label
+              htmlFor="email"
+              className="text-sm font-semibold text-gray-700"
+            >
               Email
             </label>
 
             <input
+              id="email"
+              name="email"
               type="email"
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@example.com"
-              className="mt-2 w-full rounded-lg border px-4 py-3 outline-none focus:border-blue-700"
+              placeholder="Enter email address"
+              autoComplete="email"
+              className="mt-2 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
           <div>
-            <label className="text-sm font-semibold text-gray-700">
+            <label
+              htmlFor="password"
+              className="text-sm font-semibold text-gray-700"
+            >
               Password
             </label>
 
             <input
+              id="password"
+              name="password"
               type="password"
               required
               minLength={6}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="At least 6 characters"
-              className="mt-2 w-full rounded-lg border px-4 py-3 outline-none focus:border-blue-700"
+              autoComplete="new-password"
+              className="mt-2 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-60"
+            className="w-full rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
           >
             {loading ? "Creating account..." : "Register"}
           </button>
@@ -110,12 +130,14 @@ export default function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-gray-500">
           Already have an account?{" "}
-          <a href="/login" className="font-semibold text-blue-700">
+          <a
+            href="/login"
+            className="font-semibold text-blue-700"
+          >
             Login
           </a>
         </p>
       </div>
     </main>
   );
-}
-              
+          }
