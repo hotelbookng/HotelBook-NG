@@ -6,16 +6,48 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   async function handleRegister(event: FormEvent) {
     event.preventDefault();
 
-    setMessage("Creating your account...");
+    setLoading(true);
+    setMessage("");
 
-    // Supabase connection will be added in the next step.
-    console.log({ email, password });
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/signup`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "",
+          },
+          body: JSON.stringify({
+            email,
+            password,
+          }),
+        }
+      );
 
-    setMessage("Registration page is ready.");
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.msg || data.message || "Registration failed");
+      }
+
+      setMessage(
+        "Account created successfully. Please check your email if confirmation is required."
+      );
+      setEmail("");
+      setPassword("");
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? error.message : "Registration failed."
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -63,9 +95,10 @@ export default function RegisterPage() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white"
+            disabled={loading}
+            className="w-full rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-60"
           >
-            Register
+            {loading ? "Creating account..." : "Register"}
           </button>
         </form>
 
@@ -85,3 +118,4 @@ export default function RegisterPage() {
     </main>
   );
 }
+              
