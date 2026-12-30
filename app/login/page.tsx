@@ -128,8 +128,14 @@ export default function LoginPage() {
           </p>
         )}
 
+                {message && (
+          <p className="mt-5 text-center text-sm text-gray-600">
+            {message}
+          </p>
+        )}
+
         <p className="mt-6 text-center text-sm text-gray-500">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <a
             href="/register"
             className="font-semibold text-blue-700"
@@ -140,4 +146,4 @@ export default function LoginPage() {
       </div>
     </main>
   );
-          }
+}
